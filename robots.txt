@@ -1,0 +1,11 @@
+# robots.txt for D&D Services preview
+# Default: visible to all crawlers.
+# Block /index-test/, /assets/drafts/, /tmp/ if/when they exist.
+
+User-agent: *
+Allow: /
+Disallow: /assets/
+Disallow: /index*.html
+
+# Sitemap location (placeholder — fill in when deployed)
+# Sitemap: https://ddsvcs.com/sitemap.xml
