@@ -104,6 +104,13 @@
   wirePhone('diane');
   wirePhone('devin');
 
+  // Sticky mobile bar: "Text Devin" opens an SMS draft to Devin's cell.
+  var smsTarget = document.getElementById('bar-text-devin');
+  if (smsTarget) {
+    var dp = phoneParts.devin;
+    smsTarget.setAttribute('href', 'sms:+1' + dp.a + dp.b + dp.c);
+  }
+
   // Form: lightweight, no validation library. We rely on native required + type=email.
   var form = document.getElementById('lead-form');
   var status = document.getElementById('form-status');

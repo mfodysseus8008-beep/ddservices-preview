@@ -292,6 +292,25 @@ a:hover { color: var(--navy-deep); }
 .form-fineprint.ok { color: var(--ok); }
 .form-fineprint.err { color: var(--danger); }
 
+/* FAQ */
+.faq-list { max-width: 760px; margin: 0 auto; }
+.faq-item {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); margin-bottom: 10px;
+  box-shadow: var(--shadow-sm); overflow: hidden;
+}
+.faq-item summary {
+  cursor: pointer; padding: 16px 20px; font-weight: 600; color: var(--navy-deep);
+  list-style: none; position: relative; padding-right: 44px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  font-size: 22px; color: var(--gold); font-weight: 700; line-height: 1;
+}
+.faq-item[open] summary::after { content: "\2013"; }
+.faq-item p { margin: 0; padding: 0 20px 16px; color: var(--ink-soft); }
+
 /* CTA band */
 .cta-band { background: var(--navy); color: #fff; }
 .cta-band-inner {
@@ -324,6 +343,24 @@ a:hover { color: var(--navy-deep); }
 .footer-bottom {
   border-top: 1px solid #1c2c43;
   margin-top: 30px; padding-top: 16px; font-size: 13px; color: #8a96a6;
+}
+
+/* Mobile call bar — pinned to bottom on phones only */
+.mobile-callbar { display: none; }
+@media (max-width: 820px) {
+  .mobile-callbar {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+    gap: 8px; background: var(--navy-deep);
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-callbar a {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--gold-soft); color: #10233a; font-weight: 700; font-size: 16px;
+    text-decoration: none; border-radius: var(--radius); padding: 12px 10px;
+  }
+  .mobile-callbar .bar-alt { background: #143a5e; color: #fff; }
+  .mobile-callbar .bar-icon { font-size: 17px; line-height: 1; }
+  body { padding-bottom: 74px; }
 }
 
 /* Mobile */
