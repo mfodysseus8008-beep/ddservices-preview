@@ -30,14 +30,13 @@ Two ways to make it work:
 2. **mailto: fallback (zero setup):**
    - If the placeholder is left in, the JS detects it and pops the user's mail client
      with the form contents pre-filled. Works without any backend.
-   - Open `assets/script.js` and change `devin@example.com` to your real email
-     (and Diane's if you want it sent to the main number's owner).
+   - Open `assets/script.js` and update the `diane` email parts (local/domain/tld)
+     to the real inbox that should receive form fallbacks.
 
 ## Phone numbers on the site
 - Main: Diane Dahl — 605-351-3612
-- Direct: Devin Dahl — 605-254-6500
 
-If those change, search-and-replace in `index.html`.
+If those change, edit `assets/script.js`.
 
 ## Hosting (free until real traffic)
 - **Netlify** — drag-and-drop the folder at https://app.netlify.com/drop, done

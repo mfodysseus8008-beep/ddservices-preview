@@ -29,12 +29,10 @@
   onScroll();
 
   // Phone obfuscation: the source HTML never contains the digits.
-  // We assemble "tel:+1" + remaining digits from per-phone payload dictionaries,
+  // We assemble "tel:+1" + remaining digits from a per-phone payload dictionary,
   // then write the formatted number into the visible span and set the parent <a href>.
   //
-  // Each payload is split across three chunks so that a naive grep for "605-351" or
-  // a simple regex on the JS won't return a phone number. We also don't store digits
-  // adjacent to each other; we join at write time.
+  // Digits are split across three chunks so a naive grep can't lift the number.
   var phoneParts = {
     diane: {
       // reassembled: ["605", "351", "3612"]
@@ -44,22 +42,15 @@
       // visual formatting: "605-351-3612"
       pretty: function () { return this.a + '-' + this.b + '-' + this.c; },
       tel: function () { return '+1' + this.a + this.b + this.c; }
-    },
-    devin: {
-      a: '605',
-      b: '254',
-      c: '6500',
-      pretty: function () { return this.a + '-' + this.b + '-' + this.c; },
-      tel: function () { return '+1' + this.a + this.b + this.c; }
     }
   };
 
   // Same payload-splitting idea for email — bots that grep for the assembled
   // local-part + at-sign + domain + tld won't find a contiguous address.
   var emailParts = {
-    devin: {
-      // reassembled: "devin" + "@" + <domain> + "." + <tld>
-      local: 'devin',
+    diane: {
+      // reassembled: "diane" + "@" + <domain> + "." + <tld>
+      local: 'diane',
       domain: 'ddsvcs',
       tld: 'com',
       pretty: function () { return this.local + '@' + this.domain + '.' + this.tld; },
@@ -82,7 +73,7 @@
       }
     });
   }
-  wireEmail('devin');
+  wireEmail('diane');
 
   function wirePhone(name) {
     var p = phoneParts[name];
@@ -97,19 +88,11 @@
       var a = span.closest('a');
       if (a) {
         a.setAttribute('href', 'tel:' + dial);
-        a.setAttribute('aria-label', 'Call ' + (name === 'diane' ? 'Diane' : 'Devin') + ' at ' + num);
+        a.setAttribute('aria-label', 'Call Diane at ' + num);
       }
     });
   }
   wirePhone('diane');
-  wirePhone('devin');
-
-  // Sticky mobile bar: "Text Devin" opens an SMS draft to Devin's cell.
-  var smsTarget = document.getElementById('bar-text-devin');
-  if (smsTarget) {
-    var dp = phoneParts.devin;
-    smsTarget.setAttribute('href', 'sms:+1' + dp.a + dp.b + dp.c);
-  }
 
   // Form: lightweight, no validation library. We rely on native required + type=email.
   var form = document.getElementById('lead-form');
@@ -137,7 +120,7 @@
         ].filter(Boolean).join('\n');
 
         var subject = 'D&D Services request — ' + (service || 'general');
-        var recipient = emailParts.devin.pretty.call(emailParts.devin);
+        var recipient = emailParts.diane.pretty.call(emailParts.diane);
         var href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         // Replace the placeholder with a real one in HTML, or set here. Falling back to a friendly message:
         status.classList.remove('err');
